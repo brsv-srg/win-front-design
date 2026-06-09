@@ -68,6 +68,22 @@ body.light-mode .compare-pair .label { color: #666; }
     max-width: 1100px; margin: 0 auto; padding: 30px 40px;
     font-size: 14px; line-height: 1.7;
 }
+.doc-downloads { display: flex; flex-wrap: wrap; gap: 12px; margin: 0 0 14px; }
+.doc-download {
+    display: inline-flex; flex-direction: column; gap: 2px;
+    padding: 12px 22px; color: #fff; text-decoration: none;
+    border-radius: 6px; transition: background 0.2s;
+}
+.doc-download .title { font-size: 15px; font-weight: 600; }
+.doc-download .hint { font-weight: 400; font-size: 12px; opacity: 0.85; }
+.doc-download.primary { background: #7BAAF0; }
+.doc-download.primary:hover { background: #5e93e0; }
+.doc-download.secondary { background: #555; }
+.doc-download.secondary:hover { background: #666; }
+body.light-mode .doc-download.primary { background: #3B82F6; }
+body.light-mode .doc-download.primary:hover { background: #2f6fd6; }
+body.light-mode .doc-download.secondary { background: #888; }
+body.light-mode .doc-download.secondary:hover { background: #777; }
 .doc-container h1 { font-size: 22px; margin: 30px 0 15px; border-bottom: 1px solid #444; padding-bottom: 8px; }
 .doc-container h2 { font-size: 18px; margin: 25px 0 12px; }
 .doc-container h3 { font-size: 15px; margin: 20px 0 10px; }
@@ -260,7 +276,15 @@ function render() {
 
     if (currentMode === 'doc') {
         const content = document.getElementById('content');
-        content.innerHTML = '<div class="doc-container">' + simpleMarkdown(DOC_CONTENT) + '</div>';
+        const downloadLinks = '<div class="doc-downloads">'
+            + '<a class="doc-download primary" href="Themes.xml" download>'
+            + '<span class="title">⬇ Скачать Themes.xml</span>'
+            + '<span class="hint">Финальный набор — 7 тем, показанных на скриншотах</span></a>'
+            + '<a class="doc-download secondary" href="docs-Themes-latest.xml" download>'
+            + '<span class="title">⬇ Скачать docs-Themes-latest.xml</span>'
+            + '<span class="hint">Полный набор со всеми экспериментальными темами</span></a>'
+            + '</div>';
+        content.innerHTML = '<div class="doc-container">' + downloadLinks + simpleMarkdown(DOC_CONTENT) + '</div>';
         return;
     }
 
